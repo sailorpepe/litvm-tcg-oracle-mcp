@@ -5,11 +5,12 @@ Each section shows data, then gives you narration to read aloud.
 Press Enter when you're done talking to advance.
 """
 import json
+import os
 import sys
 import time
 import requests
 
-sys.path.insert(0, "$HOME/Documents/Meme Merchants/litvm-tcg-oracle-mcp/src")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 
 from litvm_tcg_oracle.client import OracleClient
 from litvm_tcg_oracle.simulate import simulate
