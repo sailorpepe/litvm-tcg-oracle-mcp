@@ -12,7 +12,7 @@ Plug any AI agent into 455K+ real trading card prices across 25+ games — every
   <a href="https://pypi.org/project/litvm-tcg-oracle/"><img src="https://img.shields.io/pypi/v/litvm-tcg-oracle?color=%230052FF&label=PyPI&logo=pypi&logoColor=white" alt="PyPI"></a>&nbsp;
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python">&nbsp;
   <a href="https://github.com/sailorpepe/litvm-tcg-oracle-mcp/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/License-BUSL--1.1-blue.svg" alt="License"></a>&nbsp;
-  <a href="https://liteforge.explorer.caldera.xyz"><img src="https://img.shields.io/badge/LitVM LiteForge-Chain%204441-silver.svg" alt="Chain"></a>&nbsp;
+  <a href="https://explorer.testnet.liteforge.zeeve.net"><img src="https://img.shields.io/badge/LitVM LiteForge-Chain%204441-silver.svg" alt="Chain"></a>&nbsp;
   <a href="https://glama.ai/mcp/servers/sailorpepe/litvm-tcg-oracle-mcp"><img src="https://glama.ai/mcp/servers/sailorpepe/litvm-tcg-oracle-mcp/badges/score.svg" alt="Glama quality score"></a>
 </p>
 
@@ -218,7 +218,7 @@ Standard: OpenZeppelin MerkleProof (double-hash, sorted pairs)
 
 ### 4. `oracle_status` — Live On-Chain Status
 
-Reads directly from the LitVM LiteForge blockchain via Caldera RPC — not cached data.
+Reads directly from the LitVM LiteForge blockchain via the LiteForge RPC — not cached data.
 
 ```
 → oracle_status()
@@ -362,6 +362,7 @@ The Mac Mini runs the daily pipeline (scrape → price update → Merkle root �
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `LITVM_ORACLE_URL` | `https://oracle.the-undesirables.com` | Override the API base URL |
+| `LITVM_RPC_URL` | `https://rpc.testnet.liteforge.zeeve.net` | Override the LiteForge RPC used for on-chain reads |
 
 ### Local Development
 
@@ -376,10 +377,10 @@ litvm-tcg-oracle
 
 | Contract | Address | Purpose |
 |----------|---------|---------|
-| **MerklePriceOracle** | [`0x96B124...170Cd`](https://liteforge.explorer.caldera.xyz/address/0x96B124f50156589274ADF8F674509374752170Cd) | Merkle root for 290K products (USD feed frozen 2026-09-07 — root no longer advances, still verifiable) |
-| **TCGPriceOracleV2** | [`0x697bF6...720E`](https://liteforge.explorer.caldera.xyz/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Hourly TWAP updater for top 50 blue-chip cards (feed has not moved since 2026-09-07) |
+| **MerklePriceOracle** | [`0x96B124...170Cd`](https://explorer.testnet.liteforge.zeeve.net/address/0x96B124f50156589274ADF8F674509374752170Cd) | Merkle root for 290K products (USD feed frozen 2026-09-07 — root no longer advances, still verifiable) |
+| **TCGPriceOracleV2** | [`0x697bF6...720E`](https://explorer.testnet.liteforge.zeeve.net/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Hourly TWAP updater for top 50 blue-chip cards (feed has not moved since 2026-09-07) |
 
-Both contracts are deployed on **LitVM LiteForge testnet** (Chain ID 4441) via the [Caldera RPC](https://liteforge.rpc.caldera.xyz/http).
+Both contracts are deployed on **LitVM LiteForge testnet** (Chain ID 4441) via the [LiteForge RPC](https://rpc.testnet.liteforge.zeeve.net).
 
 ---
 
@@ -420,8 +421,8 @@ Building a commercial product? Want guaranteed API access or white-label integra
 
 - **Website**: [the-undesirables.com](https://the-undesirables.com)
 - **Oracle API**: [oracle.the-undesirables.com](https://oracle.the-undesirables.com)
-- **LitVM LiteForge**: [liteforge.explorer.caldera.xyz](https://liteforge.explorer.caldera.xyz)
-- **Block Explorer**: [liteforge.explorer.caldera.xyz](https://liteforge.explorer.caldera.xyz)
+- **LitVM LiteForge**: [explorer.testnet.liteforge.zeeve.net](https://explorer.testnet.liteforge.zeeve.net)
+- **Block Explorer**: [explorer.testnet.liteforge.zeeve.net](https://explorer.testnet.liteforge.zeeve.net)
 - **X**: [@undesirables_ai](https://x.com/undesirables_ai)
 
 *Built by The Undesirables LLC — the first and only oracle on LitVM LiteForge.*

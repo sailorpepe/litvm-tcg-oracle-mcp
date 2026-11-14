@@ -2,7 +2,8 @@
 On-Chain Reader — Direct RPC calls to LitecoinVM (LiteForge testnet).
 
 Reads deployed smart contracts on LiteForge (Chain ID 4441) via the
-Caldera RPC endpoint. No private key needed — read-only calls.
+public LiteForge RPC (hosted by Zeeve since 2026-11; set LITVM_RPC_URL to use
+another endpoint). No private key needed — read-only calls.
 
 Contracts:
   - TCGPriceOracleV2: Live TWAP price feeds for top 50 blue-chip cards
@@ -11,14 +12,15 @@ Contracts:
 
 import json
 import logging
+import os
 from typing import Any, Optional
 
 logger = logging.getLogger("litvm-tcg-oracle")
 
 # ── LiteForge Network Configuration ──────────────────────────
-LITEFORGE_RPC = "https://liteforge.rpc.caldera.xyz/http"
+LITEFORGE_RPC = os.environ.get("LITVM_RPC_URL") or "https://rpc.testnet.liteforge.zeeve.net"
 CHAIN_ID = 4441
-BLOCK_EXPLORER = "https://liteforge.explorer.caldera.xyz"
+BLOCK_EXPLORER = "https://explorer.testnet.liteforge.zeeve.net"
 
 # ── Contract Addresses (deployed on LiteForge testnet) ───────
 # Public, verified on-chain 2026-09-26. Override with LITVM_MERKLE_ADDRESS /

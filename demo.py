@@ -16,7 +16,7 @@ from litvm_tcg_oracle.client import OracleClient
 from litvm_tcg_oracle.simulate import simulate
 
 API = "https://oracle.the-undesirables.com"
-RPC = "https://liteforge.rpc.caldera.xyz/http"
+RPC = "https://rpc.testnet.liteforge.zeeve.net"
 
 # Contract addresses (deployed on LiteForge Chain 4441)
 MERKLE_ADDR = "0x96B124f50156589274ADF8F674509374752170Cd"

@@ -9,7 +9,7 @@ Provides AI agents with direct access to:
   • On-chain Merkle proof verification on LiteForge (Chain ID 4441)
   • Calibrated conformal risk forecasts — honest VaR + Safe-Hold/Momentum grades
   • Provably-fair Monte Carlo price simulation (Merton/GBM, opt-in)
-  • Live oracle contract status via Caldera RPC
+  • Live oracle contract status via the LiteForge RPC
 
 Architecture:
   ┌──────────────┐     HTTPS      ┌──────────────────────┐
@@ -317,7 +317,7 @@ def oracle_status() -> str:
     """Get live status of the TCG Price Oracle on LitecoinVM.
 
     Reads DIRECTLY from the LiteForge blockchain (Chain ID 4441) via
-    the Caldera RPC endpoint — this is NOT cached data, it's a live
+    the LiteForge RPC endpoint — this is NOT cached data, it's a live
     on-chain read at the moment you call it.
 
     Returns:
