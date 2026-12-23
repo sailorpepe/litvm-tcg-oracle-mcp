@@ -377,7 +377,7 @@ litvm-tcg-oracle
 
 | Contract | Address | Purpose |
 |----------|---------|---------|
-| **MerklePriceOracle** | [`0x96B124...170Cd`](https://explorer.testnet.liteforge.zeeve.net/address/0x96B124f50156589274ADF8F674509374752170Cd) | Merkle root for 290K products (USD feed frozen 2026-09-07 — root no longer advances, still verifiable) |
+| **MerklePriceOracle** | [`0x20A812...De80E`](https://explorer.testnet.liteforge.zeeve.net/address/0x20A812309AD14aa39B59aE2791972dfe8dDDe80E) | Merkle root for 290K products (USD feed frozen 2026-09-07 — root no longer advances, still verifiable) |
 | **TCGPriceOracleV2** | [`0x697bF6...720E`](https://explorer.testnet.liteforge.zeeve.net/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Hourly TWAP updater for top 50 blue-chip cards (feed has not moved since 2026-09-07) |
 
 Both contracts are deployed on **LitVM LiteForge testnet** (Chain ID 4441) via the [LiteForge RPC](https://rpc.testnet.liteforge.zeeve.net).

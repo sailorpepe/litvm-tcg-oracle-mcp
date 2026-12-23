@@ -1,4 +1,6 @@
 import json
+from datetime import date, timedelta
+
 import pytest
 from unittest.mock import patch, MagicMock
 from litvm_tcg_oracle.client import OracleClient
@@ -109,6 +111,19 @@ class TestSimulation:
         )
         assert result["param_source"] == "calibrated_from_market_data"
         assert "calibration_metadata" in result
+
+    def test_calibration_ignores_gaps(self):
+        """A price that doubled over a 20-week hole is not one week's jump."""
+        def weeks(first, count, price):
+            start = date(2026, 1, 5) + timedelta(weeks=first)
+            return [
+                {"date": (start + timedelta(weeks=i)).isoformat(), "market_price": price + i % 2}
+                for i in range(count)
+            ]
+
+        steady = _calibrate_from_history(weeks(0, 20, 100.0))
+        with_gap = _calibrate_from_history(weeks(0, 10, 100.0) + weeks(30, 10, 200.0))
+        assert with_gap["sigma_annual"] <= steady["sigma_annual"]
 
     def test_calibration_insufficient_data(self):
         history = [

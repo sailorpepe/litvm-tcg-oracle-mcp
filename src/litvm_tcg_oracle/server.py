@@ -126,7 +126,8 @@ def search_cards(
     Union Arena, MetaZoo, Cardfight Vanguard, and My Hero Academia.
 
     Returns product IDs (needed for get_price and get_merkle_proof),
-    card names, games, and current market prices.
+    card names, games, and the last published USD prices. The USD feed stopped on
+    2026-09-07: usd_panel in the answer says so, so never call these prices current.
 
     Args:
         query: Search term (e.g. "charizard base set", "black lotus", "luffy")
@@ -148,6 +149,7 @@ def search_cards(
         "game_filter": game,
         "total_matches": data.get("total", len(raw_results)),
         "results": [_normalize_card(r) for r in raw_results],
+        "usd_panel": result.get("usd_panel"),
         "source": "TCG Price Oracle — oracle.the-undesirables.com",
         "chain": f"LiteForge (Chain ID {CHAIN_ID})",
         "note": "Use product_id with get_price() or get_merkle_proof() for detailed data.",
@@ -168,11 +170,11 @@ def get_price(
     """FROZEN INPUTS since 2026-09-07: the USD price series stopped, so this is
     computed from the last published prices; responses carry usd_panel
     {frozen: true, as_of}. Say "last published", never "today".
-    Get the latest market price and historical price data for a trading card.
+    Get the last published market price and historical price data for a trading card.
 
     Provide either a card name (fuzzy search) or a TCGPlayer product ID.
-    Returns current market price, low (buy-it-now) price, and daily
-    price history for the requested time window.
+    Returns the last published market price with its date (latest_date), the low
+    (buy-it-now) price, and daily price history for the requested time window.
 
     The price history is what powers the Monte Carlo simulation — it's
     the same data used to calibrate drift and volatility parameters.
@@ -202,24 +204,20 @@ def get_price(
 
     # Fallback: return search data if the price endpoint isn't available yet
     logger.warning(f"/api/v1/price returned error, falling back to search data")
-    if card_name:
-        card = client.resolve_card(card_name)
-    else:
-        # Search by product_id
-        search_result = client.search(str(product_id), limit=1)
-        data = search_result.get("data", search_result)
-        results = data.get("results", [])
-        card = results[0] if results else None
+    search_result = client.search(card_name or str(product_id), limit=1)
+    results = search_result.get("data", search_result).get("results", [])
+    card = results[0] if results else None
 
     if card:
         return json.dumps({
             **_normalize_card(card),
             "days_requested": days,
             "price_history": [],
+            "usd_panel": search_result.get("usd_panel"),
             "note": (
-                "Full price history endpoint is being deployed. "
-                "Current snapshot price shown. Use simulate_price() for "
-                "forward-looking analysis — it calibrates from stored history."
+                "The price endpoint did not answer, so this is the last published "
+                "price from the search index, without its history. usd_panel says "
+                "how old it is."
             ),
         }, indent=2)
 

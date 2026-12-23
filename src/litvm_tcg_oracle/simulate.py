@@ -49,7 +49,7 @@ References:
 import logging
 import math
 import statistics
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from typing import Any, Optional
 
 logger = logging.getLogger("litvm-tcg-oracle")
@@ -260,6 +260,9 @@ def _calibrate_from_history(price_history: list[dict]) -> Optional[dict[str, Any
 
             sorted_weeks = sorted(weekly_buckets.keys())
             for i in range(1, len(sorted_weeks)):
+                # a gap in the history is not one week's move
+                if date.fromisocalendar(*sorted_weeks[i], 1) - date.fromisocalendar(*sorted_weeks[i - 1], 1) != timedelta(days=7):
+                    continue
                 _, prev_price = weekly_buckets[sorted_weeks[i - 1]]
                 _, curr_price = weekly_buckets[sorted_weeks[i]]
                 if prev_price > 0 and curr_price > 0:

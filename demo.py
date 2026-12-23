@@ -19,7 +19,7 @@ API = "https://oracle.the-undesirables.com"
 RPC = "https://rpc.testnet.liteforge.zeeve.net"
 
 # Contract addresses (deployed on LiteForge Chain 4441)
-MERKLE_ADDR = "0x96B124f50156589274ADF8F674509374752170Cd"
+MERKLE_ADDR = "0x20A812309AD14aa39B59aE2791972dfe8dDDe80E"
 V2_ADDR = "0x697bF6AE96fb05a47106abd012C39855A16a720E"
 
 MERKLE_ABI = json.loads("""[
