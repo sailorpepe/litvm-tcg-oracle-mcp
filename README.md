@@ -5,7 +5,7 @@
 <h3 align="center">The first Model Context Protocol server for the LitecoinVM (LitVM) ecosystem.</h3>
 
 <p align="center">
-Plug any AI agent into 455K+ real trading card prices across 25+ games — every price backed by on-chain Merkle proofs, not blind trust.
+Plug any AI agent into 456,716 trading card products across 25+ games. 290,313 of them have a price you can check on-chain with a Merkle proof, not blind trust.
 </p>
 
 <p align="center">
@@ -83,16 +83,16 @@ AI agents are making decisions with market data — but how do they know the dat
 
 Regular APIs require **trust**. You call an endpoint, you get a number, and you hope it's accurate. There's no way to verify it. For AI agents managing portfolios, executing trades, or assessing collateral, this is a problem.
 
-**This MCP server solves it.** Every actively-priced product in the oracle is committed to a Merkle root on-chain daily — the USD root last advanced 2026-09-07 (feed frozen) and stays verifiable; Japanese, graded and sports panels advance daily. Any agent can request a Merkle proof for any card and independently verify the price against the LitVM LiteForge blockchain — no trust required.
+**This MCP server solves it.** Every actively-priced product in the oracle is committed to a Merkle root on-chain daily. The USD prices in it are from 2026-09-07, when that feed stopped; Japanese, graded and sports panels advance daily. Any agent can request a Merkle proof for any card and independently verify the price against the LitVM LiteForge blockchain — no trust required.
 
 ### What Makes This Different
 
 | Feature | Regular Price API | LitVM TCG Oracle |
 |---------|------------------|-----------------|
-| **Data source** | Opaque server | 13.5M+ verified market observations |
+| **Data source** | Opaque server | 109,091,006 market observations |
 | **Verification** | Trust the server | Merkle proof → on-chain verification |
 | **Forecasting** | None | Calibrated conformal risk forecast — honest VaR |
-| **Coverage** | Limited | 455K products, 290K actively priced |
+| **Coverage** | Limited | 456,716 products, 290,313 actively priced |
 | **For AI agents** | Manual integration | MCP — works in Claude, GPT, Cursor |
 | **Blockchain** | None | LitVM LiteForge |
 
@@ -104,13 +104,13 @@ The oracle indexes the full TCGPlayer catalog and tracks live market prices:
 
 | Metric | Count | Description |
 |--------|-------|-------------|
-| **Total catalog** | 446,694 | All products across 25+ games and 85 categories |
-| **Actively priced** | 276,788 | Products with a current `market_price > 0` |
-| **Price observations** | 13.5M+ | Daily snapshots collected over months |
-| **Merkle-provable** | 276,788 | Only actively-priced products are committed on-chain |
-| **Zero-price entries** | ~157K | Tokens, promos, bundles, foreign-market-only — searchable but not provable |
+| **Total catalog** | 456,716 | All products across 25+ games and 85 categories |
+| **Actively priced** | 290,313 | Products with a `market_price > 0` on 2026-09-07 |
+| **Price observations** | 109,091,006 | Price history from 2025-07-09 to 2026-09-07 |
+| **Merkle-provable** | 290,313 | Only actively-priced products are committed on-chain |
+| **Zero-price entries** | 166,403 | Tokens, promos, bundles, foreign-market-only — searchable but not provable |
 
-> **Transparency note:** Not every product in the catalog has a market price. ~157K entries are catalog metadata with no trading activity (token cards, unopened case listings, foreign-language promos, etc.). These are returned by `search_cards` but will return a `404` from `get_merkle_proof` because zero-price products are not committed to the Merkle tree. This is by design — you wouldn't commit unverifiable data on-chain.
+> **Transparency note:** Not every product in the catalog has a market price. 166,403 entries are catalog metadata with no trading activity (token cards, unopened case listings, foreign-language promos, etc.). These are returned by `search_cards` but will return a `404` from `get_merkle_proof` because zero-price products are not committed to the Merkle tree. This is by design — you wouldn't commit unverifiable data on-chain.
 
 ---
 
@@ -163,7 +163,7 @@ Then ask your AI: *"Search for Charizard Base Set and simulate the price over 90
 
 ### 1. `search_cards` — Full-Text Search
 
-Search the full 455K product catalog using FTS5 full-text search.
+Search the full catalog of 456,716 products using FTS5 full-text search.
 
 ```
 → search_cards(query="black lotus", game="Magic", limit=5)
@@ -212,7 +212,7 @@ keccak256(bytes.concat(keccak256(abi.encode(
 
 Standard: OpenZeppelin MerkleProof (double-hash, sorted pairs)
 
-> Only the ~290K actively-priced products are in the Merkle tree. Zero-price catalog entries return a `404` — this is correct behavior.
+> Only the 290,313 actively-priced products are in the Merkle tree. Zero-price catalog entries return a `404` — this is correct behavior.
 
 ---
 
@@ -329,8 +329,8 @@ Top cards by value for any game.
 ## Architecture
 
 ```
-┌──────────────────┐       MCP (stdio)       ┌──────────────────────┐
-│                  │ ◄─────────────────────► │                      │
+┌──────────────────┐        MCP (stdio)       ┌──────────────────────┐
+│                  │ ◄──────────────────────► │                      │
 │    AI Agent      │                          │  litvm-tcg-oracle    │
 │  (Claude, GPT,   │                          │  MCP Server          │
 │   Cursor, etc.)  │                          │  (pip install)       │
@@ -340,14 +340,14 @@ Top cards by value for any game.
                                           HTTPS      │       │  RPC
                                                      │       │
                                                      ▼       ▼
-                                     ┌──────────────────┐  ┌─────────────┐
-                                     │  Oracle REST API │  │  LitVM LiteForge  │
-                                     │  (Mac Mini)      │  │  LitVM LiteForge │
-                                     │                  │  │             │
-                                     │  455K products   │  │  Merkle +   │
-                                     │  13.5M prices    │  │  V2 Oracle  │
-                                     │  FTS5 search     │  │  contracts  │
-                                     └──────────────────┘  └─────────────┘
+                                     ┌──────────────────┐  ┌──────────────────┐
+                                     │  Oracle REST API │  │  LitVM LiteForge │
+                                     │  (Mac Mini)      │  │  (testnet)       │
+                                     │                  │  │                  │
+                                     │  456,716 products│  │  Merkle +        │
+                                     │  109,091,006 rows│  │  V2 Oracle       │
+                                     │  FTS5 search     │  │  contracts       │
+                                     └──────────────────┘  └──────────────────┘
 ```
 
 **Off-chain layer** (REST API): Search, prices, market data, simulation calibration  
@@ -377,7 +377,7 @@ litvm-tcg-oracle
 
 | Contract | Address | Purpose |
 |----------|---------|---------|
-| **MerklePriceOracle** | [`0x20A812...De80E`](https://explorer.testnet.liteforge.zeeve.net/address/0x20A812309AD14aa39B59aE2791972dfe8dDDe80E) | Merkle root for 290K products (USD feed frozen 2026-09-07 — root no longer advances, still verifiable) |
+| **MerklePriceOracle** | [`0x20A812...De80E`](https://explorer.testnet.liteforge.zeeve.net/address/0x20A812309AD14aa39B59aE2791972dfe8dDDe80E) | Merkle root for 290,313 products (a new root every morning; its USD prices are from 2026-09-07) |
 | **TCGPriceOracleV2** | [`0x697bF6...720E`](https://explorer.testnet.liteforge.zeeve.net/address/0x697bF6AE96fb05a47106abd012C39855A16a720E) | Hourly TWAP updater for top 50 blue-chip cards (feed has not moved since 2026-09-07) |
 
 Both contracts are deployed on **LitVM LiteForge testnet** (Chain ID 4441) via the [LiteForge RPC](https://rpc.testnet.liteforge.zeeve.net).
