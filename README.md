@@ -67,7 +67,7 @@ carries a `set` field and a `product_id` you can pass straight to the other tool
   - [get_merkle_proof](#3-get_merkle_proof--on-chain-verification)
   - [oracle_status](#4-oracle_status--live-on-chain-status)
   - [get_forecast](#5-get_forecast--conformal-risk-forecast)
-  - [simulate_price](#6-simulate_price--monte-carlo-simulation)
+  - [simulate_price](#6-simulate_price--monte-carlo-simulation-frozen-inputs-since-2026-09-07)
   - [get_market_snapshot](#7-get_market_snapshot--market-overview)
 - [Architecture](#architecture)
 - [Configuration](#configuration)
@@ -314,7 +314,7 @@ Extends GBM by adding Poisson-distributed price jumps to capture sudden market e
 
 ---
 
-### 6. `get_market_snapshot` — Market Overview
+### 7. `get_market_snapshot` — Market Overview
 
 > **SUSPENDED 2026-09-12** — `/api/v1/market` is suspended while the USD panel is frozen; the oracle answers `{"status": "suspended"}` with live alternatives and does not charge.
 
